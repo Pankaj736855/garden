@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Allow: /contact
+Disallow: /Admin
+Crawl-delay: 10
+
+Sitemap: https://www.example.com/sitemap.xml

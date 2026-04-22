@@ -1,0 +1,150 @@
+# ==============================
+# SEO + SPEED + ROUTING CONFIG
+# ==============================
+
+RewriteEngine On
+
+# ------------------------------
+# Force HTTPS + WWW (Canonical)
+# ------------------------------
+#RewriteCond %{HTTPS} !=on [OR]
+#RewriteCond %{HTTP_HOST} !^www\. [NC]
+#RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ------------------------------
+# Disable Directory Listing
+# ------------------------------
+# Options -Indexes
+
+# # ------------------------------
+# # GZIP Compression
+# # ------------------------------
+# <IfModule mod_deflate.c>
+# AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css
+# AddOutputFilterByType DEFLATE application/javascript application/json
+# AddOutputFilterByType DEFLATE image/svg+xml
+# </IfModule>
+
+# # ------------------------------
+# # Browser Caching
+# # ------------------------------
+# <IfModule mod_expires.c>
+# ExpiresActive On
+
+# ExpiresByType image/webp "access plus 1 year"
+# ExpiresByType image/jpeg "access plus 1 year"
+# ExpiresByType image/png "access plus 1 year"
+# ExpiresByType image/gif "access plus 1 year"
+# ExpiresByType image/svg+xml "access plus 1 year"
+
+# ExpiresByType text/css "access plus 1 month"
+# ExpiresByType application/javascript "access plus 1 month"
+# ExpiresByType application/json "access plus 1 week"
+# ExpiresByType text/html "access plus 1 hour"
+# </IfModule>
+
+# # ------------------------------
+# # Smart Cache Control
+# # ------------------------------
+# <IfModule mod_headers.c>
+# # Static files - long cache
+# <FilesMatch "\.(css|js|webp|png|jpg|jpeg|gif|svg|woff2|woff)$">
+# Header set Cache-Control "public, max-age=2592000"
+# </FilesMatch>
+
+# # HTML / PHP - no aggressive cache
+# <FilesMatch "\.(html|php)$">
+# Header set Cache-Control "no-cache, no-store, must-revalidate"
+# </FilesMatch>
+# </IfModule>
+
+# # ------------------------------
+# # Security Headers
+# # ------------------------------
+# <IfModule mod_headers.c>
+# Header set X-Content-Type-Options "nosniff"
+# Header set X-Frame-Options "SAMEORIGIN"
+# Header set X-XSS-Protection "1; mode=block"
+# Header set Referrer-Policy "strict-origin-when-cross-origin"
+# </IfModule>
+
+# # ------------------------------
+# # WebP Auto Serve
+# # ------------------------------
+# RewriteCond %{HTTP_ACCEPT} image/webp
+# RewriteCond %{REQUEST_FILENAME}.webp -f
+# RewriteRule (.+)\.(jpe?g|png)$ $1.$2.webp [T=image/webp,E=accept:1]
+
+# <IfModule mod_headers.c>
+# Header append Vary Accept env=REDIRECT_accept
+# </IfModule>
+
+# AddType image/webp .webp
+
+# ==============================
+# ADMIN ROUTES
+# ==============================
+RewriteRule ^export$ export.php [L]
+RewriteRule ^admin$ admin/login.php [L]
+RewriteRule ^admin/$ admin/login.php [L]
+RewriteRule ^admin/login$ admin/login.php [L]
+RewriteRule ^admin/settings$ admin/settings.php [L]
+RewriteRule ^admin/forgot-password$ admin/forgot_password.php [L]
+RewriteRule ^admin/dashboard$ admin/dashboard.php [L]
+RewriteRule ^admin/logout$ admin/logout.php [L]
+RewriteRule ^admin/category$ admin/category.php [L]
+RewriteRule ^admin/category/edit/([0-9a-zA-Z-=]+)$ admin/category.php?ecatid=$1 [L,QSA]
+RewriteRule ^admin/product$ admin/product.php [L]
+RewriteRule ^admin/manage/product$ admin/products.php [L]
+RewriteRule ^admin/product/edit/([0-9a-zA-Z-=]+)$ admin/product.php?ecatid=$1 [L,QSA]
+RewriteRule ^admin/meta-tags$ admin/meta_tags.php [L]
+RewriteRule ^admin/meta-tags/edit/([0-9a-zA-Z-=]+)$ admin/meta_tags.php?ecatid=$1 [L,QSA]
+RewriteRule ^admin/sitemap$ admin/sitemap.php [L]
+RewriteRule ^admin/post$ admin/post.php [L]
+RewriteRule ^admin/manage/post$ admin/posts.php [L]
+RewriteRule ^admin/post/category$ admin/post_category.php [L]
+RewriteRule ^admin/post/edit/([0-9a-zA-Z-=]+)$ admin/post.php?ecatid=$1 [L,QSA]
+RewriteRule ^admin/post-category/edit/([0-9a-zA-Z-=]+)$ admin/post_category.php?ecatid=$1 [L,QSA]
+RewriteRule ^admin/page$ admin/page.php [L]
+RewriteRule ^admin/page/edit/([0-9a-zA-Z-=]+)$ admin/page.php?ecatid=$1 [L,QSA]
+RewriteRule ^admin/banner$ admin/banner.php [L]
+RewriteRule ^admin/banner/edit/([0-9a-zA-Z-=]+)$ admin/banner.php?ecatid=$1 [L,QSA]
+RewriteRule ^admin/category-catalog$ admin/category_catalog.php [L]
+RewriteRule ^admin/category-catalogs$ admin/category_catalogs.php [L]
+RewriteRule ^admin/category-catalog/edit/([0-9a-zA-Z-=]+)$ admin/category_catalog.php?ecatid=$1 [L,QSA]
+RewriteRule ^admin/testimonial$ admin/testimonial.php [L]
+RewriteRule ^admin/testimonial/edit/([0-9a-zA-Z-=]+)$ admin/testimonial.php?ecatid=$1 [L,QSA]
+RewriteRule ^admin/all-purpose$ admin/all_purpose.php [L]
+RewriteRule ^admin/all-purpose/edit/([0-9a-zA-Z-=]+)$ admin/all_purpose.php?ecatid=$1 [L,QSA]
+
+# ==============================
+# FRONT ROUTES
+# ==============================
+RewriteRule ^sitemap\.xml/?$ sitemap.php [L]
+RewriteRule ^design-studio$ design_studio.php [L]
+RewriteRule ^pages$ pages.php [L]
+RewriteRule ^infrastructure$ infrastructure.php [L]
+RewriteRule ^brand$ brands.php [L]
+RewriteRule ^products$ products.php [L]
+RewriteRule ^certificates$ certificates.php [L]
+RewriteRule ^gallery$ gallery.php [L]
+RewriteRule ^contact-us$ contact.php [L]
+RewriteRule ^about-us$ about.php [L]
+RewriteRule ^quality-assurance$ quality_assurance.php [L]
+RewriteRule ^private-labelling$ private-labelling.php [L]
+RewriteRule ^blog$ blogs.php [L]
+RewriteRule ^404$ 404.php [L]
+RewriteRule ^thankyou$ thankyou.php [L]
+RewriteRule ^search$ products.php [L]
+
+RewriteRule ^blog/([0-9a-zA-Z-=]+)$ blog.php?slug=$1 [L,QSA]
+RewriteRule ^blog-category/([0-9a-zA-Z-=]+)$ blogs.php?slug=$1 [L,QSA]
+RewriteRule ^category/([0-9a-zA-Z-=]+)$ sub_cats.php?slug=$1 [L,QSA]
+RewriteRule ^product/([0-9a-zA-Z-=]+)$ product.php?slug=$1 [L,QSA]
+RewriteRule ^products/([0-9a-zA-Z-=]+)$ products.php?slug=$1 [L,QSA]
+RewriteRule ^([0-9a-zA-Z-=]+)$ page.php?slug=$1 [L,QSA]
+
+# ------------------------------
+# Redirect 404 to Home
+# ------------------------------
+ErrorDocument 404   https://wonderpacindia.webstand.in/
